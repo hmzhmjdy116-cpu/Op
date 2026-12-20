@@ -1,0 +1,25 @@
+name: Build SystemUpdate EXE
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    - name: Build with csc
+      shell: cmd
+      run: |
+        C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /target:winexe /out:SystemUpdate.exe SystemUpdate.cs
+
+    - name: Upload EXE
+      uses: actions/upload-artifact@v4
+      with:
+        name: SystemUpdate-EXE
+        path: SystemUpdate.exe
